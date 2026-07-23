@@ -1,0 +1,14 @@
+﻿artifact_name,file_path,exists,file_size_mb
+核心特征数据集,/Users/nyx/Desktop/user-behavior-analysis/data/processed/step4/core_feature_dataset_v1.parquet,True,599.103476524353
+训练验证划分,/Users/nyx/Desktop/user-behavior-analysis/data/processed/step4/split_assignment_v1.parquet,True,26.285645484924316
+类别预处理数据,/Users/nyx/Desktop/user-behavior-analysis/data/processed/step4/categorical_preprocessed_v1.parquet,True,35.99522399902344
+商品品类目标编码映射,/Users/nyx/Desktop/user-behavior-analysis/data/processed/step4/item_category_target_encoding_map_v1.parquet,True,0.06227397918701172
+方差筛选报告,/Users/nyx/Desktop/user-behavior-analysis/reports/step4_numeric_variance_summary.csv,True,0.05140495300292969
+相关性筛选报告,/Users/nyx/Desktop/user-behavior-analysis/reports/step4_feature_correlation_summary.csv,True,0.025388717651367188
+高相关特征对,/Users/nyx/Desktop/user-behavior-analysis/reports/step4_high_correlation_pairs.csv,True,0.041197776794433594
+互信息筛选报告,/Users/nyx/Desktop/user-behavior-analysis/reports/step4_mutual_information_summary.csv,True,0.02845478057861328
+标准化参数,/Users/nyx/Desktop/user-behavior-analysis/reports/step4_scaler_parameters.csv,True,0.013295173645019531
+最终特征清单,/Users/nyx/Desktop/user-behavior-analysis/reports/step4_selected_feature_list.csv,True,0.025726318359375
+重要性预评估,/Users/nyx/Desktop/user-behavior-analysis/reports/step4_feature_importance_preassessment.csv,True,0.03038787841796875
+特征筛选汇总,/Users/nyx/Desktop/user-behavior-analysis/reports/step4_feature_screening_summary.csv,True,0.00045013427734375
+特征有效性评估报告,/Users/nyx/Desktop/user-behavior-analysis/reports/step4_feature_effectiveness_report.md,True,0.006640434265136719
