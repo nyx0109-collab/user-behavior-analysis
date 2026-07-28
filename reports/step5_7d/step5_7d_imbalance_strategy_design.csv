@@ -1,0 +1,4 @@
+﻿strategy,training_input,positive_rows_before,negative_rows_before,positive_rows_after,negative_rows_after,synthetic_rows,positive_class_weight,negative_class_weight,method_note
+类别权重,1:20比较基础样本,6520,130400,6520,130400,0,10.5,0.525,不改变样本数量，仅在临时比较模型中调整损失权重
+随机欠采样,训练集确定性抽样,6520,2495745,6520,32600,0,1.0,1.0,保留全部正样本，确定性抽取5倍负样本
+SMOTE过采样,1:20比较基础样本,6520,130400,130400,130400,123880,1.0,1.0,下一步只在训练样本特征空间中合成正样本至1:1

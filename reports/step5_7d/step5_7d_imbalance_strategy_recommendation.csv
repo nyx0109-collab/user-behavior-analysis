@@ -1,0 +1,2 @@
+﻿recommended_strategy,selection_metric,validation_pr_auc,validation_roc_auc,recommended_validation_threshold,validation_best_f1,test_set_used,recommendation_scope,important_note
+随机欠采样,验证集PR-AUC优先，最佳F1和ROC-AUC辅助,0.10190014191903636,0.9347163438463193,0.9999974966049194,0.20360402527498245,False,步骤五临时基准模型下的不平衡处理方案推荐,正式模型仍需重新训练，并最终只在测试集评价一次
