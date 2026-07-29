@@ -1,0 +1,16 @@
+﻿column_name,training_mean,training_standard_deviation,near_zero_standard_deviation,transformation_method
+log_raw_action_count,1.1100155252023807,0.33249866941875644,False,训练集拟合Z-score标准化
+log_hours_to_feature_cutoff,3.976755754350746,1.461173806115091,False,训练集拟合Z-score标准化
+log_view_count,1.0708536078643907,0.3366888457979227,False,训练集拟合Z-score标准化
+log_favorite_count,0.026701475654256047,0.1339974924992139,False,训练集拟合Z-score标准化
+log_cart_count,0.04542393738219106,0.1740456563856789,False,训练集拟合Z-score标准化
+log_purchase_count,0.01602742140887828,0.1098240203104674,False,训练集拟合Z-score标准化
+history_item_svd_01,0.0002654837542855063,0.00418575761750415,False,训练集拟合Z-score标准化
+history_item_svd_02,0.001894957179691252,0.011009327127480567,False,训练集拟合Z-score标准化
+history_item_svd_03,0.007741069110073783,0.022580477810223543,False,训练集拟合Z-score标准化
+history_item_svd_04,-0.0004370631155309501,0.010452081921395443,False,训练集拟合Z-score标准化
+history_item_svd_05,0.0032199403143827977,0.014799895440767567,False,训练集拟合Z-score标准化
+history_item_svd_06,0.0002998907181094068,0.006278055661881008,False,训练集拟合Z-score标准化
+history_item_svd_07,-0.0019809624845107186,0.010556293396768574,False,训练集拟合Z-score标准化
+history_item_svd_08,0.0017045690861198623,0.012994461535979265,False,训练集拟合Z-score标准化
+history_item_svd_norm,0.01197076399984926,0.03513341919147564,False,训练集拟合Z-score标准化

@@ -1,0 +1,16 @@
+{
+  "model_name": "GRU + Tabular Hybrid",
+  "sequence_input_dim": 19,
+  "tabular_input_dim": 120,
+  "gru_hidden_dim": 32,
+  "gru_num_layers": 1,
+  "tabular_hidden_dim": 64,
+  "fusion_hidden_dim": 64,
+  "dropout_rate": 0.2,
+  "maximum_sequence_length": 100,
+  "best_epoch": 14,
+  "best_validation_pr_auc": 0.13656401750625954,
+  "best_f1_threshold": 0.8743277192115784,
+  "training_strategy": "随机欠采样1:5",
+  "test_set_used": false
+}

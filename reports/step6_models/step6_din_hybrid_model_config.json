@@ -1,0 +1,19 @@
+{
+  "model_name": "DIN + Tabular Hybrid",
+  "sequence_max_length": 100,
+  "sequence_feature_dim": 19,
+  "candidate_embedding_dim": 8,
+  "tabular_feature_dim": 120,
+  "attention_hidden_dim": 32,
+  "candidate_hidden_dim": 16,
+  "tabular_hidden_dim": 64,
+  "fusion_hidden_dim": 64,
+  "dropout_rate": 0.2,
+  "model_parameter_count": 22290,
+  "best_epoch": 15,
+  "completed_epochs": 15,
+  "best_validation_pr_auc": 0.13691767296824442,
+  "best_f1_threshold": 0.892071545124054,
+  "training_strategy": "随机欠采样1:5",
+  "test_set_used": false
+}
