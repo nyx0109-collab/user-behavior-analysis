@@ -1,0 +1,4 @@
+﻿diagnostic_rank,model_name,model_type,training_rows,diagnostic_rows,diagnostic_pr_auc,diagnostic_roc_auc,best_iteration,best_tree_count,training_seconds,full_validation_used,test_set_used
+1,LightGBM,高效提升树模型,31296,7824,0.8478995885457495,0.9541970905943016,399.0,399.0,3.7487921669999196,False,False
+2,XGBoost,提升树模型,31296,7824,0.8472204963961693,0.9533727629003725,320.0,321.0,4.026561832999505,False,False
+3,Logistic Regression,线性模型,31296,7824,0.8073456726791289,0.9392019364673115,,,10.636741000000256,False,False

@@ -1,0 +1,17 @@
+﻿检查项目,是否通过
+全部最终报告输入文件存在,True
+学习曲线包含5个训练规模,True
+Optuna至少完成30次试验,True
+XGBoost基线PR-AUC有效,True
+调优模型PR-AUC有效,True
+Stacking PR-AUC有效,True
+Stacking完成1000次Bootstrap,True
+Stacking Bootstrap区间跨0,True
+最终推荐模型为XGBoost基线,True
+所有步骤七阶段均未使用测试集,True
+最终推荐未使用测试集,True
+步骤七最终报告已生成,True
+步骤七最终报告内容非空,True
+阶段摘要已生成,True
+最终推荐文件已生成,True
+产出物清单已生成,True

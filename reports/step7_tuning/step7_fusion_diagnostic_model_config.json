@@ -1,0 +1,12 @@
+{
+  "training_source": "step7 learning pool",
+  "training_rows": 31296,
+  "training_positive_labels": 5216,
+  "diagnostic_source": "step7 fixed diagnostic set",
+  "diagnostic_rows": 7824,
+  "diagnostic_positive_labels": 1304,
+  "feature_count": 120,
+  "random_seed": 20260730,
+  "full_validation_used": false,
+  "test_set_used": false
+}

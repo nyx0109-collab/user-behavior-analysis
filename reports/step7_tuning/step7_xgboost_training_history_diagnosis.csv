@@ -1,0 +1,2 @@
+﻿history_rows,first_iteration,final_iteration,best_iteration,training_pr_auc_at_best,validation_pr_auc_at_best,pr_auc_generalization_gap,training_roc_auc_at_best,validation_roc_auc_at_best,roc_auc_generalization_gap,final_training_pr_auc,final_validation_pr_auc,validation_pr_auc_change_after_best,test_set_used
+284,0,283,253,0.9382918126382366,0.1577559597336949,0.7805358529045416,0.9819467283300086,0.951380573837584,0.030566154492424613,0.9443358657843736,0.1568505280763223,-0.0009054316573726129,False

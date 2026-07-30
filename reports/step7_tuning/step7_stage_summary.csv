@@ -1,0 +1,8 @@
+﻿stage_order,stage_name,primary_result,decision,test_set_used
+1,XGBoost训练历史诊断,最佳迭代轮次253,存在轻度后期过拟合，早停有效,False
+2,XGBoost学习曲线,训练规模增加时真实验证PR-AUC持续提高,增加训练数据仍具有价值,False
+3,Optuna超参数调优,调优PR-AUC=0.158616,提升较小，进入Bootstrap检验,False
+4,调优模型配对Bootstrap,95%置信区间跨过0，不能确认调优模型稳定优于基线模型。,调优模型不替换基线,False
+5,固定权重融合,XGBoost 0.36 + LightGBM 0.64,完整验证集未超过XGBoost,False
+6,五折OOF Stacking,Stacking PR-AUC=0.162012,PR-AUC提高，进入1000次Bootstrap,False
+7,Stacking配对Bootstrap,"95% CI=[-0.000588, 0.009546]",区间跨0，XGBoost保守胜出,False

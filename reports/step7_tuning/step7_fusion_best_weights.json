@@ -1,0 +1,15 @@
+{
+  "logistic_weight": 0.0,
+  "xgboost_weight": 0.36,
+  "lightgbm_weight": 0.64,
+  "weight_sum": 1.0,
+  "selection_metric": "fixed_diagnostic_pr_auc",
+  "best_fusion_diagnostic_pr_auc": 0.849117187288409,
+  "best_fusion_diagnostic_roc_auc": 0.954463966464677,
+  "best_single_model": "LightGBM",
+  "best_single_diagnostic_pr_auc": 0.8478998428377715,
+  "fusion_pr_auc_improvement": 0.0012173444506374809,
+  "fusion_candidate_selected": true,
+  "full_validation_used_for_weight_search": false,
+  "test_set_used": false
+}

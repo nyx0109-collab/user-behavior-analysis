@@ -1,0 +1,36 @@
+{
+  "study_name": "step7_xgboost_tuning_7d_v1",
+  "best_trial_number": 27,
+  "objective_metric": "fixed_diagnostic_average_precision",
+  "best_diagnostic_pr_auc": 0.8520370891299681,
+  "best_diagnostic_roc_auc": 0.9548268188490346,
+  "baseline_diagnostic_pr_auc": 0.8466053517250322,
+  "diagnostic_pr_auc_improvement": 0.005431737404935966,
+  "diagnostic_pr_auc_improvement_pct": 0.6415902514516744,
+  "best_iteration": 1170,
+  "best_tree_count": 1171,
+  "fixed_parameters": {
+    "objective": "binary:logistic",
+    "n_estimators": 1200,
+    "scale_pos_weight": 1.0,
+    "tree_method": "hist",
+    "eval_metric": "aucpr",
+    "early_stopping_rounds": 50,
+    "n_jobs": 4,
+    "random_state": 20260730
+  },
+  "searched_parameters": {
+    "max_depth": 6,
+    "learning_rate": 0.014847486861444442,
+    "min_child_weight": 7,
+    "subsample": 0.75,
+    "colsample_bytree": 0.65,
+    "gamma": 1.392826066877858,
+    "reg_alpha": 0.0001058419933217519,
+    "reg_lambda": 0.062022708598443596
+  },
+  "training_rows": 31296,
+  "diagnostic_rows": 7824,
+  "full_validation_used_during_search": false,
+  "test_set_used": false
+}

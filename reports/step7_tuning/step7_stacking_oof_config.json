@@ -1,0 +1,17 @@
+{
+  "stacking_fold_count": 5,
+  "random_seed": 20260730,
+  "training_rows": 39120,
+  "training_positive_labels": 6520,
+  "validation_rows": 714933,
+  "validation_positive_labels": 1863,
+  "base_models": [
+    "Logistic Regression",
+    "XGBoost",
+    "LightGBM"
+  ],
+  "xgboost_tree_count": 254,
+  "lightgbm_iteration_count": 205,
+  "full_validation_used_for_training": false,
+  "test_set_used": false
+}

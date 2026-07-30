@@ -1,0 +1,9 @@
+﻿检查项目,是否通过
+Bootstrap结果数量为1000,True
+Bootstrap差异无无效值,True
+所有PR-AUC有效,True
+95%置信区间顺序正确,True
+Stacking获胜比例范围正确,True
+Bootstrap明细文件存在,True
+Bootstrap摘要文件存在,True
+测试集没有使用,True

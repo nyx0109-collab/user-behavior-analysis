@@ -1,0 +1,8 @@
+﻿检查项目,是否通过
+关联后验证集行数正确,True
+用户商品主键无重复,True
+两个模型标签完全一致,True
+验证集正样本数正确,True
+XGBoost概率有效,True
+Stacking概率有效,True
+两个模型概率范围正确,True

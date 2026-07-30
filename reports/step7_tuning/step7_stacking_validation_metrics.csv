@@ -1,0 +1,2 @@
+﻿model_name,base_model_count,stacking_folds,meta_model,validation_rows,validation_positive_labels,validation_roc_auc,validation_pr_auc,best_f1_threshold,best_threshold_precision,best_threshold_recall,best_threshold_f1,pr_auc_difference_vs_xgboost,best_f1_difference_vs_xgboost,full_validation_used_for_meta_training,test_set_used
+OOF Logistic Stacking,3,5,Logistic Regression,714933,1863,0.951822314407893,0.16201248036257881,0.928406258633943,0.20956553486673968,0.3081052066559313,0.24945675793133423,0.003922785389701228,-0.002543242068665269,False,False

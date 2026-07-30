@@ -1,0 +1,4 @@
+﻿coefficient_rank,meta_feature_name,logistic_coefficient,absolute_coefficient
+1,LightGBM probability,3.302951010079986,3.302951010079986
+2,XGBoost probability,3.111767815085376,3.111767815085376
+3,Logistic Regression probability,0.29168734127438506,0.29168734127438506

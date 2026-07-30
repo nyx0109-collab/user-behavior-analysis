@@ -1,0 +1,22 @@
+{
+  "base_models": [
+    "Logistic Regression",
+    "XGBoost",
+    "LightGBM"
+  ],
+  "meta_model": "Logistic Regression",
+  "stacking_folds": 5,
+  "meta_training_source": "five-fold out-of-fold predictions",
+  "meta_training_rows": 39120,
+  "meta_training_positive_labels": 6520,
+  "validation_rows": 714933,
+  "validation_positive_labels": 1863,
+  "meta_intercept": -3.5060780784855394,
+  "meta_coefficients": {
+    "Logistic Regression probability": 0.29168734127438506,
+    "XGBoost probability": 3.111767815085376,
+    "LightGBM probability": 3.302951010079986
+  },
+  "full_validation_used_for_meta_training": false,
+  "test_set_used": false
+}

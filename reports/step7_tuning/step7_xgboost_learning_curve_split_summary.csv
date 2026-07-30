@@ -1,0 +1,5 @@
+﻿dataset_name,sample_rows,positive_labels,negative_labels,positive_rate_pct,negative_positive_ratio
+full_undersampled_train,39120,6520,32600,16.666666666666664,5.0
+learning_pool,31296,5216,26080,16.666666666666664,5.0
+fixed_diagnostic,7824,1304,6520,16.666666666666664,5.0
+full_real_validation,714933,1863,713070,0.26058385890705843,382.7536231884058
