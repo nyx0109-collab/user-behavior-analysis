@@ -1,0 +1,11 @@
+{
+  "prediction_rows": 357467,
+  "matched_label_rows": 357467,
+  "unmatched_prediction_rows": 0,
+  "duplicate_prediction_keys": 0,
+  "duplicate_label_keys": 0,
+  "probabilities_in_zero_one_range": true,
+  "test_set_evaluated_once": true,
+  "threshold_reoptimized_on_test": false,
+  "passed": true
+}

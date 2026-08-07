@@ -1,0 +1,29 @@
+{
+  "model_name": "Step 6 XGBoost Baseline",
+  "model_version": "xgboost_undersampling_7d_v1",
+  "model_file": "models/xgboost_undersampling_7d_v1.joblib",
+  "model_sha256": "04c80ab6d22303eda102094f53b45eb1ea794f82187043474ca4fc56fa01b210",
+  "feature_count": 120,
+  "recommended_threshold": 0.9146966338157654,
+  "prediction_horizon_days": 7,
+  "feature_cutoff_time": "2025-12-12 00:00:00",
+  "best_iteration_zero_based": 253,
+  "best_tree_count": 254,
+  "training_strategy": "随机欠采样1:5",
+  "random_seed": 20260728,
+  "test_set_used_to_freeze_config": false,
+  "input_contract": {
+    "required_keys": [
+      "user_id",
+      "item_id"
+    ],
+    "supported_formats": [
+      "parquet",
+      "csv"
+    ],
+    "supported_input_kinds": [
+      "raw_features",
+      "model_ready"
+    ]
+  }
+}
