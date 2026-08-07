@@ -1,0 +1,8 @@
+file,original_start,original_end,original_cells,delivered_cells,code_cells,markdown_cells,size_kb
+01_data_loading_and_quality.ipynb,0,23,24,27,25,2,41.1
+02_intermediate_tables.ipynb,24,35,12,15,13,2,59.3
+03_feature_engineering.ipynb,36,63,28,31,29,2,259.2
+04_feature_preprocessing.ipynb,64,80,17,20,18,2,157.4
+05a_sample_and_base_features_7d.ipynb,81,126,46,49,46,3,293.3
+05b_advanced_features_7d.ipynb,127,161,35,39,33,6,410.2
+05c_preprocessing_and_sampling_7d.ipynb,162,177,16,20,13,7,300.7

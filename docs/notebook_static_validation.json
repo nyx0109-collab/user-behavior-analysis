@@ -1,0 +1,107 @@
+{
+  "python_cells_parsed": 156,
+  "ipython_cells_skipped": [
+    {
+      "file": "01_data_loading_and_quality.ipynb",
+      "cell": 25,
+      "reason": "IPython magic/shell"
+    },
+    {
+      "file": "03_feature_engineering.ipynb",
+      "cell": 18,
+      "reason": "IPython magic/shell"
+    },
+    {
+      "file": "03_feature_engineering.ipynb",
+      "cell": 28,
+      "reason": "IPython magic/shell"
+    },
+    {
+      "file": "04_feature_preprocessing.ipynb",
+      "cell": 13,
+      "reason": "IPython magic/shell"
+    },
+    {
+      "file": "04_feature_preprocessing.ipynb",
+      "cell": 18,
+      "reason": "IPython magic/shell"
+    },
+    {
+      "file": "05a_sample_and_base_features_7d.ipynb",
+      "cell": 15,
+      "reason": "IPython magic/shell"
+    },
+    {
+      "file": "05a_sample_and_base_features_7d.ipynb",
+      "cell": 18,
+      "reason": "IPython magic/shell"
+    },
+    {
+      "file": "05a_sample_and_base_features_7d.ipynb",
+      "cell": 21,
+      "reason": "IPython magic/shell"
+    },
+    {
+      "file": "05a_sample_and_base_features_7d.ipynb",
+      "cell": 24,
+      "reason": "IPython magic/shell"
+    },
+    {
+      "file": "05a_sample_and_base_features_7d.ipynb",
+      "cell": 27,
+      "reason": "IPython magic/shell"
+    },
+    {
+      "file": "05a_sample_and_base_features_7d.ipynb",
+      "cell": 30,
+      "reason": "IPython magic/shell"
+    },
+    {
+      "file": "05b_advanced_features_7d.ipynb",
+      "cell": 20,
+      "reason": "IPython magic/shell"
+    },
+    {
+      "file": "05b_advanced_features_7d.ipynb",
+      "cell": 22,
+      "reason": "IPython magic/shell"
+    },
+    {
+      "file": "05b_advanced_features_7d.ipynb",
+      "cell": 23,
+      "reason": "IPython magic/shell"
+    },
+    {
+      "file": "05b_advanced_features_7d.ipynb",
+      "cell": 24,
+      "reason": "IPython magic/shell"
+    },
+    {
+      "file": "05b_advanced_features_7d.ipynb",
+      "cell": 25,
+      "reason": "IPython magic/shell"
+    },
+    {
+      "file": "05b_advanced_features_7d.ipynb",
+      "cell": 26,
+      "reason": "IPython magic/shell"
+    },
+    {
+      "file": "05b_advanced_features_7d.ipynb",
+      "cell": 27,
+      "reason": "IPython magic/shell"
+    },
+    {
+      "file": "05c_preprocessing_and_sampling_7d.ipynb",
+      "cell": 11,
+      "reason": "IPython magic/shell"
+    },
+    {
+      "file": "05c_preprocessing_and_sampling_7d.ipynb",
+      "cell": 13,
+      "reason": "IPython magic/shell"
+    }
+  ],
+  "syntax_issues": [],
+  "passed": true
+}

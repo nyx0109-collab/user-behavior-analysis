@@ -1,0 +1,27 @@
+{
+  "source_total_cells": 180,
+  "assigned_original_cells": 178,
+  "omitted_empty_tail_cells": [
+    178,
+    179
+  ],
+  "split_notebooks": 7,
+  "missing_cells": [],
+  "duplicate_cells": [],
+  "fixes": [
+    {
+      "cell": 68,
+      "change": "补充缺失的f-string"
+    },
+    {
+      "cell": 164,
+      "change": "恢复代码单元并移除绝对路径"
+    },
+    {
+      "cell": 176,
+      "change": "修复PROJECT_ROOT字符串"
+    }
+  ],
+  "structural_validation": "passed",
+  "execution_validation": "not_run_requires_full_local_data"
+}
