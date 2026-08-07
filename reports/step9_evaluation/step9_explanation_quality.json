@@ -1,0 +1,9 @@
+{
+  "test_rows": 357467,
+  "shap_sample_rows": 20000,
+  "shap_feature_count": 120,
+  "shap_values_finite": true,
+  "segment_dimensions": 4,
+  "test_threshold_reoptimized": false,
+  "passed": true
+}

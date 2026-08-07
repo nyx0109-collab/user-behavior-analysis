@@ -1,0 +1,11 @@
+{
+  "input_rows": 357467,
+  "output_rows": 357467,
+  "predicted_positive_rows": 1282,
+  "mean_purchase_probability": 0.0673157125711441,
+  "minimum_purchase_probability": 0.0005035745562054217,
+  "maximum_purchase_probability": 0.9915071129798889,
+  "model_version": "xgboost_undersampling_7d_v1",
+  "decision_threshold": 0.9146966338157654,
+  "test_set_used": false
+}

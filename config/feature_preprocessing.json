@@ -1,0 +1,1082 @@
+[
+  {
+    "column_name": "pair_total_actions_7d",
+    "selected_feature_order": 1,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.7960535754606327,
+    "training_standard_deviation": 1.641434716532992,
+    "training_minimum": 0.0,
+    "training_maximum": 60.0
+  },
+  {
+    "column_name": "pair_high_intent_action_pct_14d",
+    "selected_feature_order": 2,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 1.990331549074054,
+    "training_standard_deviation": 8.405612703930588,
+    "training_minimum": 0.0,
+    "training_maximum": 100.0
+  },
+  {
+    "column_name": "pair_total_actions_14d",
+    "selected_feature_order": 3,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 1.5569410114436322,
+    "training_standard_deviation": 2.171532406550681,
+    "training_minimum": 0.0,
+    "training_maximum": 90.0
+  },
+  {
+    "column_name": "pair_high_intent_action_pct_30d",
+    "selected_feature_order": 4,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 3.153559530926531,
+    "training_standard_deviation": 10.353602518791057,
+    "training_minimum": 0.0,
+    "training_maximum": 100.0
+  },
+  {
+    "column_name": "pair_high_intent_action_pct_7d",
+    "selected_feature_order": 5,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 1.0871796817890698,
+    "training_standard_deviation": 6.350489124250347,
+    "training_minimum": 0.0,
+    "training_maximum": 100.0
+  },
+  {
+    "column_name": "pair_total_actions_3d",
+    "selected_feature_order": 6,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.3659912119619624,
+    "training_standard_deviation": 1.107806481010149,
+    "training_minimum": 0.0,
+    "training_maximum": 43.0
+  },
+  {
+    "column_name": "pair_active_hours_7d",
+    "selected_feature_order": 7,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.3650480664517946,
+    "training_standard_deviation": 0.6149752281939276,
+    "training_minimum": 0.0,
+    "training_maximum": 19.0
+  },
+  {
+    "column_name": "pair_total_actions_30d",
+    "selected_feature_order": 8,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 2.5741258419871595,
+    "training_standard_deviation": 2.456887217256452,
+    "training_minimum": 1.0,
+    "training_maximum": 110.0
+  },
+  {
+    "column_name": "pair_cart_count_14d",
+    "selected_feature_order": 9,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.0444521263735056,
+    "training_standard_deviation": 0.2403810865148514,
+    "training_minimum": 0.0,
+    "training_maximum": 14.0
+  },
+  {
+    "column_name": "pair_cart_count_7d",
+    "selected_feature_order": 10,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.0231969835329191,
+    "training_standard_deviation": 0.1701305052601136,
+    "training_minimum": 0.0,
+    "training_maximum": 9.0
+  },
+  {
+    "column_name": "pair_recency_hours",
+    "selected_feature_order": 11,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 270.8850273652071,
+    "training_standard_deviation": 168.13124316792278,
+    "training_minimum": 1.0,
+    "training_maximum": 576.0
+  },
+  {
+    "column_name": "pair_active_hours_14d",
+    "selected_feature_order": 12,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.7152479853252953,
+    "training_standard_deviation": 0.7554763621384749,
+    "training_minimum": 0.0,
+    "training_maximum": 35.0
+  },
+  {
+    "column_name": "pair_cart_count_30d",
+    "selected_feature_order": 13,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.0722145735963217,
+    "training_standard_deviation": 0.3112628362256646,
+    "training_minimum": 0.0,
+    "training_maximum": 14.0
+  },
+  {
+    "column_name": "pair_active_hours_3d",
+    "selected_feature_order": 14,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.1678922895856354,
+    "training_standard_deviation": 0.4328414262654277,
+    "training_minimum": 0.0,
+    "training_maximum": 17.0
+  },
+  {
+    "column_name": "pair_high_intent_action_pct_3d",
+    "selected_feature_order": 15,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.5350737294892033,
+    "training_standard_deviation": 4.561102811982564,
+    "training_minimum": 0.0,
+    "training_maximum": 100.0
+  },
+  {
+    "column_name": "pair_total_actions_1d",
+    "selected_feature_order": 16,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.1364455803042443,
+    "training_standard_deviation": 0.6554346066663854,
+    "training_minimum": 0.0,
+    "training_maximum": 22.0
+  },
+  {
+    "column_name": "pair_active_hours_30d",
+    "selected_feature_order": 17,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 1.1827324444053688,
+    "training_standard_deviation": 0.7077674437946256,
+    "training_minimum": 1.0,
+    "training_maximum": 42.0
+  },
+  {
+    "column_name": "pair_cart_count_3d",
+    "selected_feature_order": 18,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.0111067372960098,
+    "training_standard_deviation": 0.1144231911232495,
+    "training_minimum": 0.0,
+    "training_maximum": 8.0
+  },
+  {
+    "column_name": "pair_active_hours_1d",
+    "selected_feature_order": 19,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.0625449342895336,
+    "training_standard_deviation": 0.2625926767630746,
+    "training_minimum": 0.0,
+    "training_maximum": 8.0
+  },
+  {
+    "column_name": "item_decayed_heat_score_7d",
+    "selected_feature_order": 20,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 7.105961413235315,
+    "training_standard_deviation": 19.642463833579477,
+    "training_minimum": 0.0928746430710592,
+    "training_maximum": 579.9364065971045
+  },
+  {
+    "column_name": "pair_active_days_14d",
+    "selected_feature_order": 21,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.6739046423939911,
+    "training_standard_deviation": 0.6236312352130884,
+    "training_minimum": 0.0,
+    "training_maximum": 14.0
+  },
+  {
+    "column_name": "item_heat_trend_ratio_7d_vs_prior_17d",
+    "selected_feature_order": 22,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 3.5627751817074382,
+    "training_standard_deviation": 16.16394538788666,
+    "training_minimum": 0.0069987649238369,
+    "training_maximum": 1544.571428571429
+  },
+  {
+    "column_name": "item_high_intent_action_pct_7d",
+    "selected_feature_order": 23,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 2.044986630230125,
+    "training_standard_deviation": 7.0904884896362255,
+    "training_minimum": 0.0,
+    "training_maximum": 100.0
+  },
+  {
+    "column_name": "pair_first_behavior_stage",
+    "selected_feature_order": 24,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 1.156940212167776,
+    "training_standard_deviation": 0.5253651977745578,
+    "training_minimum": 1.0,
+    "training_maximum": 4.0
+  },
+  {
+    "column_name": "item_high_intent_action_pct_30d",
+    "selected_feature_order": 25,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 3.853266592853518,
+    "training_standard_deviation": 9.086354724689611,
+    "training_minimum": 0.0,
+    "training_maximum": 100.0
+  },
+  {
+    "column_name": "pair_avg_gap_hours",
+    "selected_feature_order": 26,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 6.99262997911181,
+    "training_standard_deviation": 35.32895406132703,
+    "training_minimum": 0.0,
+    "training_maximum": 575.0
+  },
+  {
+    "column_name": "item_cart_count_7d",
+    "selected_feature_order": 27,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.1340513494773735,
+    "training_standard_deviation": 0.6030327433608347,
+    "training_minimum": 0.0,
+    "training_maximum": 26.0
+  },
+  {
+    "column_name": "pair_last_gap_hours",
+    "selected_feature_order": 28,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 7.37713711377492,
+    "training_standard_deviation": 37.96316418677835,
+    "training_minimum": 0.0,
+    "training_maximum": 575.0
+  },
+  {
+    "column_name": "item_weighted_heat_7d",
+    "selected_feature_order": 29,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 5.456764970936332,
+    "training_standard_deviation": 17.341020551811365,
+    "training_minimum": 0.0,
+    "training_maximum": 635.0
+  },
+  {
+    "column_name": "pair_active_days_30d",
+    "selected_feature_order": 30,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 1.114867929655732,
+    "training_standard_deviation": 0.478186403409213,
+    "training_minimum": 1.0,
+    "training_maximum": 21.0
+  },
+  {
+    "column_name": "pair_first_to_last_span_hours",
+    "selected_feature_order": 31,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 10.257983067340987,
+    "training_standard_deviation": 48.55466032804739,
+    "training_minimum": 0.0,
+    "training_maximum": 575.0
+  },
+  {
+    "column_name": "item_heat_decay_coefficient_7d",
+    "selected_feature_order": 32,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.4012536498602994,
+    "training_standard_deviation": 0.2232984982203893,
+    "training_minimum": 0.0928746430710592,
+    "training_maximum": 0.9958826236582976
+  },
+  {
+    "column_name": "user_svd_01",
+    "selected_feature_order": 33,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.0298913293901506,
+    "training_standard_deviation": 0.552342163083643,
+    "training_minimum": -6.170749111333862e-05,
+    "training_maximum": 11.167811393737791
+  },
+  {
+    "column_name": "user_svd_norm",
+    "selected_feature_order": 34,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.2383794680503612,
+    "training_standard_deviation": 1.1693700266753526,
+    "training_minimum": 0.0,
+    "training_maximum": 11.168807983398438
+  },
+  {
+    "column_name": "user_svd_07",
+    "selected_feature_order": 35,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": -0.010428742918342,
+    "training_standard_deviation": 0.3501370887765649,
+    "training_minimum": -3.510150194168091,
+    "training_maximum": 6.167191982269287
+  },
+  {
+    "column_name": "item_recency_hours",
+    "selected_feature_order": 36,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 197.44468351673385,
+    "training_standard_deviation": 169.87036743294954,
+    "training_minimum": 1.0,
+    "training_maximum": 576.0
+  },
+  {
+    "column_name": "user_svd_05",
+    "selected_feature_order": 37,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.0394296093959138,
+    "training_standard_deviation": 0.4112280567185483,
+    "training_minimum": -5.2207465171813965,
+    "training_maximum": 4.851266384124756
+  },
+  {
+    "column_name": "user_svd_03",
+    "selected_feature_order": 38,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.1053803659361126,
+    "training_standard_deviation": 0.4498203410266261,
+    "training_minimum": -1.144623637199402,
+    "training_maximum": 7.116727352142334
+  },
+  {
+    "column_name": "user_svd_08",
+    "selected_feature_order": 39,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.0136755467505265,
+    "training_standard_deviation": 0.3283046478116505,
+    "training_minimum": -4.1638689041137695,
+    "training_maximum": 7.471310615539551
+  },
+  {
+    "column_name": "user_svd_04",
+    "selected_feature_order": 40,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": -0.0021485510104929,
+    "training_standard_deviation": 0.3962097375568142,
+    "training_minimum": -2.856642007827759,
+    "training_maximum": 9.45167350769043
+  },
+  {
+    "column_name": "item_cart_count_30d",
+    "selected_feature_order": 41,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.3965599167154558,
+    "training_standard_deviation": 1.283717698523278,
+    "training_minimum": 0.0,
+    "training_maximum": 31.0
+  },
+  {
+    "column_name": "user_svd_02",
+    "selected_feature_order": 42,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.0392394711569347,
+    "training_standard_deviation": 0.4769499661130864,
+    "training_minimum": -0.0557184591889381,
+    "training_maximum": 10.698822021484377
+  },
+  {
+    "column_name": "user_svd_06",
+    "selected_feature_order": 43,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.0088640526999997,
+    "training_standard_deviation": 0.3426470962407967,
+    "training_minimum": -5.912271499633789,
+    "training_maximum": 7.578993797302246
+  },
+  {
+    "column_name": "user_high_intent_action_pct_30d",
+    "selected_feature_order": 44,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 5.510479915670735,
+    "training_standard_deviation": 3.855438426911963,
+    "training_minimum": 0.0,
+    "training_maximum": 70.0
+  },
+  {
+    "column_name": "pair_high_intent_action_pct_1d",
+    "selected_feature_order": 45,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.2176740619759827,
+    "training_standard_deviation": 2.998708859170724,
+    "training_minimum": 0.0,
+    "training_maximum": 100.0
+  },
+  {
+    "column_name": "pair_reverse_stage_transition_count",
+    "selected_feature_order": 46,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.0422852895276879,
+    "training_standard_deviation": 0.2172592223543105,
+    "training_minimum": 0.0,
+    "training_maximum": 7.0
+  },
+  {
+    "column_name": "user_high_intent_action_pct_14d",
+    "selected_feature_order": 47,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 5.462975987192861,
+    "training_standard_deviation": 3.9838042188757847,
+    "training_minimum": 0.0,
+    "training_maximum": 86.66666666666667
+  },
+  {
+    "column_name": "user_purchase_action_pct_30d",
+    "selected_feature_order": 48,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.869041169217303,
+    "training_standard_deviation": 1.0278978835337411,
+    "training_minimum": 0.0,
+    "training_maximum": 33.333333333333336
+  },
+  {
+    "column_name": "item_total_actions_1d",
+    "selected_feature_order": 49,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.8606714316828953,
+    "training_standard_deviation": 4.965036477645023,
+    "training_minimum": 0.0,
+    "training_maximum": 359.0
+  },
+  {
+    "column_name": "user_high_intent_action_pct_7d",
+    "selected_feature_order": 50,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 5.376188399703108,
+    "training_standard_deviation": 4.316026282500634,
+    "training_minimum": 0.0,
+    "training_maximum": 92.85714285714286
+  },
+  {
+    "column_name": "pair_cart_count_1d",
+    "selected_feature_order": 51,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.0043808309671437,
+    "training_standard_deviation": 0.0684320698307673,
+    "training_minimum": 0.0,
+    "training_maximum": 5.0
+  },
+  {
+    "column_name": "item_recent_heat_share_pct_7d",
+    "selected_feature_order": 52,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 30.834907475341673,
+    "training_standard_deviation": 39.009073273367285,
+    "training_minimum": 0.0,
+    "training_maximum": 100.0
+  },
+  {
+    "column_name": "user_view_to_purchase_rate_pct_30d",
+    "selected_feature_order": 53,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 1.910377447933058,
+    "training_standard_deviation": 2.265201866842667,
+    "training_minimum": 0.0,
+    "training_maximum": 100.0
+  },
+  {
+    "column_name": "pair_last_behavior_stage",
+    "selected_feature_order": 54,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 1.1351379650037066,
+    "training_standard_deviation": 0.5019542914948255,
+    "training_minimum": 1.0,
+    "training_maximum": 4.0
+  },
+  {
+    "column_name": "user_category_high_intent_rate_pct_30d",
+    "selected_feature_order": 55,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 4.774335139092114,
+    "training_standard_deviation": 7.371355855164745,
+    "training_minimum": 0.0,
+    "training_maximum": 100.0
+  },
+  {
+    "column_name": "user_purchase_action_pct_14d",
+    "selected_feature_order": 56,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.8368972216998967,
+    "training_standard_deviation": 1.169728170749588,
+    "training_minimum": 0.0,
+    "training_maximum": 50.0
+  },
+  {
+    "column_name": "user_view_to_favorite_rate_pct_30d",
+    "selected_feature_order": 57,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 4.908977337354401,
+    "training_standard_deviation": 7.64280310163035,
+    "training_minimum": 0.0,
+    "training_maximum": 100.0
+  },
+  {
+    "column_name": "item_weighted_heat_30d",
+    "selected_feature_order": 58,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 17.642811213040986,
+    "training_standard_deviation": 46.37218963910297,
+    "training_minimum": 1.0,
+    "training_maximum": 1228.0
+  },
+  {
+    "column_name": "item_high_intent_action_pct_1d",
+    "selected_feature_order": 59,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.7018112422660681,
+    "training_standard_deviation": 4.733791183825984,
+    "training_minimum": 0.0,
+    "training_maximum": 100.0
+  },
+  {
+    "column_name": "user_high_intent_action_pct_3d",
+    "selected_feature_order": 60,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 5.126034629682774,
+    "training_standard_deviation": 4.938230492325321,
+    "training_minimum": 0.0,
+    "training_maximum": 100.0
+  },
+  {
+    "column_name": "pair_same_stage_transition_pct",
+    "selected_feature_order": 61,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 6.76844515252302,
+    "training_standard_deviation": 24.229455572580346,
+    "training_minimum": 0.0,
+    "training_maximum": 100.0
+  },
+  {
+    "column_name": "item_cart_count_1d",
+    "selected_feature_order": 62,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.0258222050821955,
+    "training_standard_deviation": 0.1958699846332515,
+    "training_minimum": 0.0,
+    "training_maximum": 6.0
+  },
+  {
+    "column_name": "user_category_action_share_7d",
+    "selected_feature_order": 63,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 4.9796106801447895,
+    "training_standard_deviation": 10.054907711877696,
+    "training_minimum": 0.0,
+    "training_maximum": 100.0
+  },
+  {
+    "column_name": "user_category_cart_count_7d",
+    "selected_feature_order": 64,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.7664084339588333,
+    "training_standard_deviation": 3.183892157251709,
+    "training_minimum": 0.0,
+    "training_maximum": 78.0
+  },
+  {
+    "column_name": "pair_forward_stage_transition_pct",
+    "selected_feature_order": 65,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 1.6788410924935324,
+    "training_standard_deviation": 11.493733364329437,
+    "training_minimum": 0.0,
+    "training_maximum": 100.0
+  },
+  {
+    "column_name": "pair_same_stage_transition_count",
+    "selected_feature_order": 66,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.1115765116804175,
+    "training_standard_deviation": 0.5083774674283,
+    "training_minimum": 0.0,
+    "training_maximum": 37.0
+  },
+  {
+    "column_name": "user_purchase_action_pct_7d",
+    "selected_feature_order": 67,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.7827177318045869,
+    "training_standard_deviation": 1.445538119130576,
+    "training_minimum": 0.0,
+    "training_maximum": 64.28571428571429
+  },
+  {
+    "column_name": "pair_forward_stage_transition_count",
+    "selected_feature_order": 68,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.0288706431972632,
+    "training_standard_deviation": 0.1862404513779602,
+    "training_minimum": 0.0,
+    "training_maximum": 8.0
+  },
+  {
+    "column_name": "user_category_action_share_1d",
+    "selected_feature_order": 69,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 3.800621781764132,
+    "training_standard_deviation": 11.988518011781665,
+    "training_minimum": 0.0,
+    "training_maximum": 100.0
+  },
+  {
+    "column_name": "user_high_intent_action_pct_1d",
+    "selected_feature_order": 70,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 4.475984262794831,
+    "training_standard_deviation": 5.8113607044138496,
+    "training_minimum": 0.0,
+    "training_maximum": 100.0
+  },
+  {
+    "column_name": "user_category_recency_decay_factor_7d",
+    "selected_feature_order": 71,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.6410162811290483,
+    "training_standard_deviation": 0.2957213346699887,
+    "training_minimum": 0.0928746430710592,
+    "training_maximum": 0.9958826236582974
+  },
+  {
+    "column_name": "user_viewed_item_pairs_30d",
+    "selected_feature_order": 72,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 972.781706973482,
+    "training_standard_deviation": 1147.266958111265,
+    "training_minimum": 1.0,
+    "training_maximum": 12214.0
+  },
+  {
+    "column_name": "user_category_cart_count_1d",
+    "selected_feature_order": 73,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.1329919093301468,
+    "training_standard_deviation": 0.8641440717956036,
+    "training_minimum": 0.0,
+    "training_maximum": 31.0
+  },
+  {
+    "column_name": "user_category_preference_strength_score",
+    "selected_feature_order": 74,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 3.9982892044096143,
+    "training_standard_deviation": 6.634762546016499,
+    "training_minimum": 0.0004616025644458,
+    "training_maximum": 99.58826236582972
+  },
+  {
+    "column_name": "user_item_svd_cosine_similarity",
+    "selected_feature_order": 75,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.9652212401427546,
+    "training_standard_deviation": 0.1037961269015626,
+    "training_minimum": -0.7267925465441359,
+    "training_maximum": 0.999999907652717
+  },
+  {
+    "column_name": "pair_view_to_cart_count",
+    "selected_feature_order": 76,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.0139173908438954,
+    "training_standard_deviation": 0.1234079932129111,
+    "training_minimum": 0.0,
+    "training_maximum": 5.0
+  },
+  {
+    "column_name": "user_category_total_actions_1d",
+    "selected_feature_order": 77,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 5.259146413349505,
+    "training_standard_deviation": 20.43608716456356,
+    "training_minimum": 0.0,
+    "training_maximum": 491.0
+  },
+  {
+    "column_name": "user_cart_to_purchase_rate_pct_30d",
+    "selected_feature_order": 78,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 22.89757117659008,
+    "training_standard_deviation": 24.757934478280543,
+    "training_minimum": 0.0,
+    "training_maximum": 100.0
+  },
+  {
+    "column_name": "item_svd_05",
+    "selected_feature_order": 79,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.0033162921268411,
+    "training_standard_deviation": 0.0148258519077839,
+    "training_minimum": -0.1587965041399002,
+    "training_maximum": 0.2624020278453827
+  },
+  {
+    "column_name": "item_svd_03",
+    "selected_feature_order": 80,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.0075200657847363,
+    "training_standard_deviation": 0.0213361155673105,
+    "training_minimum": -0.0376754254102706,
+    "training_maximum": 0.3792982697486877
+  },
+  {
+    "column_name": "user_category_total_actions_7d",
+    "selected_feature_order": 81,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 34.04019957918126,
+    "training_standard_deviation": 95.7205692467729,
+    "training_minimum": 0.0,
+    "training_maximum": 1890.0
+  },
+  {
+    "column_name": "item_svd_07",
+    "selected_feature_order": 82,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": -0.0018642900845865,
+    "training_standard_deviation": 0.0112502867061021,
+    "training_minimum": -0.1907766163349151,
+    "training_maximum": 0.2619227468967438
+  },
+  {
+    "column_name": "item_svd_08",
+    "selected_feature_order": 83,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.0014826243572074,
+    "training_standard_deviation": 0.0129382559978697,
+    "training_minimum": -0.1971246153116226,
+    "training_maximum": 0.4101883471012115
+  },
+  {
+    "column_name": "item_svd_01",
+    "selected_feature_order": 84,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.0005210125060666,
+    "training_standard_deviation": 0.0069602190895998,
+    "training_minimum": -0.0012193495640531,
+    "training_maximum": 0.3176247775554657
+  },
+  {
+    "column_name": "user_purchase_action_pct_3d",
+    "selected_feature_order": 85,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.7243926136408789,
+    "training_standard_deviation": 1.841589937098165,
+    "training_minimum": 0.0,
+    "training_maximum": 100.0
+  },
+  {
+    "column_name": "user_category_action_share_30d",
+    "selected_feature_order": 86,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 5.451213234414629,
+    "training_standard_deviation": 8.023783648614623,
+    "training_minimum": 0.0043802014892685,
+    "training_maximum": 100.0
+  },
+  {
+    "column_name": "item_svd_06",
+    "selected_feature_order": 87,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.0003896978324567,
+    "training_standard_deviation": 0.0076700419954174,
+    "training_minimum": -0.2335696816444397,
+    "training_maximum": 0.3668210804462433
+  },
+  {
+    "column_name": "item_svd_02",
+    "selected_feature_order": 88,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.0019758416816567,
+    "training_standard_deviation": 0.0115141731046884,
+    "training_minimum": -0.0016126789851114,
+    "training_maximum": 0.3128689229488373
+  },
+  {
+    "column_name": "item_svd_norm",
+    "selected_feature_order": 89,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.0127331781226954,
+    "training_standard_deviation": 0.0352541777799414,
+    "training_minimum": 0.0,
+    "training_maximum": 0.5140312314033508
+  },
+  {
+    "column_name": "item_svd_04",
+    "selected_feature_order": 90,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": -0.000356734224823,
+    "training_standard_deviation": 0.0108839285831894,
+    "training_minimum": -0.089447483420372,
+    "training_maximum": 0.3390253484249115
+  },
+  {
+    "column_name": "user_category_cart_count_30d",
+    "selected_feature_order": 91,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 2.492757961287074,
+    "training_standard_deviation": 8.385631494315923,
+    "training_minimum": 0.0,
+    "training_maximum": 250.0
+  },
+  {
+    "column_name": "category_high_intent_action_pct_30d",
+    "selected_feature_order": 92,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 5.646311398447226,
+    "training_standard_deviation": 2.274824927148765,
+    "training_minimum": 0.0,
+    "training_maximum": 100.0
+  },
+  {
+    "column_name": "user_item_svd_dot_product",
+    "selected_feature_order": 93,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.0172304186563653,
+    "training_standard_deviation": 0.1425229766001237,
+    "training_minimum": -0.241722006053496,
+    "training_maximum": 4.508108479586315
+  },
+  {
+    "column_name": "category_high_intent_action_pct_7d",
+    "selected_feature_order": 94,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 5.713397343457823,
+    "training_standard_deviation": 2.506706175731092,
+    "training_minimum": 0.0,
+    "training_maximum": 100.0
+  },
+  {
+    "column_name": "category_high_intent_action_pct_14d",
+    "selected_feature_order": 95,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 5.668613263724422,
+    "training_standard_deviation": 2.3297169575998837,
+    "training_minimum": 0.0,
+    "training_maximum": 100.0
+  },
+  {
+    "column_name": "category_purchase_action_pct_30d",
+    "selected_feature_order": 96,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.8719072072788911,
+    "training_standard_deviation": 0.9302241848736292,
+    "training_minimum": 0.0,
+    "training_maximum": 100.0
+  },
+  {
+    "column_name": "category_high_intent_action_pct_3d",
+    "selected_feature_order": 97,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 5.682942378043744,
+    "training_standard_deviation": 2.874731172525459,
+    "training_minimum": 0.0,
+    "training_maximum": 100.0
+  },
+  {
+    "column_name": "category_purchase_action_pct_14d",
+    "selected_feature_order": 98,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.838132524045229,
+    "training_standard_deviation": 0.9626855035113672,
+    "training_minimum": 0.0,
+    "training_maximum": 100.0
+  },
+  {
+    "column_name": "item_category_target_encoding",
+    "selected_feature_order": 99,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.0025814327045479,
+    "training_standard_deviation": 0.0029259630646786,
+    "training_minimum": 1.7301721718476316e-05,
+    "training_maximum": 0.1227912965398803
+  },
+  {
+    "column_name": "category_purchase_action_pct_7d",
+    "selected_feature_order": 100,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.7901495197929529,
+    "training_standard_deviation": 1.088589446926053,
+    "training_minimum": 0.0,
+    "training_maximum": 100.0
+  },
+  {
+    "column_name": "user_unique_items_7d",
+    "selected_feature_order": 101,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 302.80356996561113,
+    "training_standard_deviation": 359.95938189244845,
+    "training_minimum": 0.0,
+    "training_maximum": 3379.0
+  },
+  {
+    "column_name": "user_favorite_to_cart_rate_pct_30d",
+    "selected_feature_order": 102,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 12.396213758911728,
+    "training_standard_deviation": 22.67666862682206,
+    "training_minimum": 0.0,
+    "training_maximum": 100.0
+  },
+  {
+    "column_name": "category_unique_items_30d",
+    "selected_feature_order": 103,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 15179.119133265262,
+    "training_standard_deviation": 20603.329451040703,
+    "training_minimum": 1.0,
+    "training_maximum": 67220.0
+  },
+  {
+    "column_name": "pair_favorite_count_7d",
+    "selected_feature_order": 104,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.0166189432374268,
+    "training_standard_deviation": 0.1320430386591882,
+    "training_minimum": 0.0,
+    "training_maximum": 3.0
+  },
+  {
+    "column_name": "pair_favorite_count_14d",
+    "selected_feature_order": 105,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.031586182918276,
+    "training_standard_deviation": 0.182473128343078,
+    "training_minimum": 0.0,
+    "training_maximum": 6.0
+  },
+  {
+    "column_name": "category_high_intent_action_pct_1d",
+    "selected_feature_order": 106,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 5.5399495182823,
+    "training_standard_deviation": 3.551508207838968,
+    "training_minimum": 0.0,
+    "training_maximum": 100.0
+  },
+  {
+    "column_name": "category_purchase_action_pct_3d",
+    "selected_feature_order": 107,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.7357374393647171,
+    "training_standard_deviation": 1.237070237948667,
+    "training_minimum": 0.0,
+    "training_maximum": 100.0
+  },
+  {
+    "column_name": "user_cart_count_7d",
+    "selected_feature_order": 108,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 18.81328396472796,
+    "training_standard_deviation": 30.633534555456414,
+    "training_minimum": 0.0,
+    "training_maximum": 315.0
+  },
+  {
+    "column_name": "user_unique_items_3d",
+    "selected_feature_order": 109,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 140.11590618899277,
+    "training_standard_deviation": 175.69899316213545,
+    "training_minimum": 0.0,
+    "training_maximum": 1542.0
+  },
+  {
+    "column_name": "item_active_span_days_30d",
+    "selected_feature_order": 110,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 7.526573324567941,
+    "training_standard_deviation": 8.334631044924521,
+    "training_minimum": 1.0,
+    "training_maximum": 24.0
+  },
+  {
+    "column_name": "user_cart_count_3d",
+    "selected_feature_order": 111,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 8.998251184426909,
+    "training_standard_deviation": 18.224282552817115,
+    "training_minimum": 0.0,
+    "training_maximum": 291.0
+  },
+  {
+    "column_name": "user_total_actions_1d",
+    "selected_feature_order": 112,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 118.13371285615231,
+    "training_standard_deviation": 160.00029866998142,
+    "training_minimum": 0.0,
+    "training_maximum": 1298.0
+  },
+  {
+    "column_name": "item_active_days_30d",
+    "selected_feature_order": 113,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 3.621525697717867,
+    "training_standard_deviation": 4.6291373310667705,
+    "training_minimum": 1.0,
+    "training_maximum": 24.0
+  },
+  {
+    "column_name": "category_unique_users_14d",
+    "selected_feature_order": 114,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 1600.819932341299,
+    "training_standard_deviation": 1519.6787580231169,
+    "training_minimum": 0.0,
+    "training_maximum": 4631.0
+  },
+  {
+    "column_name": "user_cart_count_1d",
+    "selected_feature_order": 115,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 3.3835365159165796,
+    "training_standard_deviation": 7.047055839550509,
+    "training_minimum": 0.0,
+    "training_maximum": 62.0
+  },
+  {
+    "column_name": "user_cart_count_14d",
+    "selected_feature_order": 116,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 36.8076570627012,
+    "training_standard_deviation": 54.11804939900352,
+    "training_minimum": 0.0,
+    "training_maximum": 460.0
+  },
+  {
+    "column_name": "category_purchase_action_pct_1d",
+    "selected_feature_order": 117,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.6445361192766985,
+    "training_standard_deviation": 1.4953075032195609,
+    "training_minimum": 0.0,
+    "training_maximum": 100.0
+  },
+  {
+    "column_name": "user_cart_count_30d",
+    "selected_feature_order": 118,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 61.10449252976803,
+    "training_standard_deviation": 96.05402660346262,
+    "training_minimum": 0.0,
+    "training_maximum": 1454.0
+  },
+  {
+    "column_name": "pair_favorite_count_30d",
+    "selected_feature_order": 119,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.0519849016790787,
+    "training_standard_deviation": 0.234773899694047,
+    "training_minimum": 0.0,
+    "training_maximum": 8.0
+  },
+  {
+    "column_name": "pair_favorite_count_3d",
+    "selected_feature_order": 120,
+    "transformation_method": "训练集Z-score标准化",
+    "training_mean": 0.0074688332370871,
+    "training_standard_deviation": 0.0881131764719693,
+    "training_minimum": 0.0,
+    "training_maximum": 3.0
+  }
+]
