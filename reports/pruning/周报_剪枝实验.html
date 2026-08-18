@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>工作周报 - XGBoost模型剪枝实验</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", "SimHei", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+            padding: 30px 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #2C3E50;
+        }
+        .header h1 {
+            font-size: 22px;
+            color: #1a1a2e;
+            margin-bottom: 5px;
+        }
+        .header .meta {
+            font-size: 13px;
+            color: #666;
+        }
+        .meta span {
+            margin: 0 15px;
+        }
+        h2 {
+            font-size: 16px;
+            color: #2C3E50;
+            margin: 18px 0 10px 0;
+            padding-left: 10px;
+            border-left: 4px solid #27AE60;
+        }
+        ul {
+            margin-left: 22px;
+            margin-bottom: 8px;
+        }
+        li {
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: 13px;
+        }
+        th, td {
+            padding: 6px 10px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        th {
+            background: #f5f7fa;
+            font-weight: 600;
+            color: #444;
+        }
+        .highlight { background: #e8f5e9; }
+        .good { color: #27AE60; font-weight: 600; }
+        .bad { color: #E74C3C; font-weight: 600; }
+        .section {
+            margin-bottom: 5px;
+        }
+        .two-col {
+            display: flex;
+            gap: 20px;
+        }
+        .two-col > div {
+            flex: 1;
+        }
+        .footer {
+            margin-top: 25px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+        }
+        .tag {
+            display: inline-block;
+            padding: 1px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .tag-done { background: #e8f5e9; color: #2e7d32; }
+        .tag-doing { background: #fff3e0; color: #e65100; }
+        .tag-todo { background: #e3f2fd; color: #1565c0; }
+        .formula {
+            background: #f8f9fa;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+            font-size: 13px;
+            margin: 8px 0;
+        }
+        .test-cond {
+            background: #f0f7ff;
+            border-left: 3px solid #3498DB;
+            padding: 8px 12px;
+            margin: 8px 0;
+            font-size: 13px;
+        }
+        @media print {
+            body { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>工作周报</h1>
+    <div class="meta">
+        <span><strong>项目：</strong>用户行为分析 - 模型轻量化</span>
+        <span><strong>周期：</strong>2026.08.11 - 2026.08.14</span>
+        <span><strong>汇报人：</strong></span>
+    </div>
+</div>
+
+<div class="section">
+    <h2>一、本周工作内容</h2>
+    <ul>
+        <li><strong>剪枝方案设计</strong>：设计三类剪枝策略（树数量剪枝、结构剪枝、特征剪枝），明确合格标准（PR-AUC下降≤1%、体积减≥20%、速度提≥15%）</li>
+        <li><strong>实验代码开发</strong>：编写完整剪枝实验脚本，包含数据加载、基线训练、三类剪枝、对比表生成、实验报告自动生成</li>
+        <li><strong>基线模型训练</strong>：基于现有数据（20万采样、120特征）训练基线XGBoost模型，PR-AUC=0.6227</li>
+        <li><strong>三类剪枝实验</strong>：完成13个候选模型的训练与评估，覆盖树数量、结构、特征三个维度</li>
+        <li><strong>结果分析与报告</strong>：生成实验对比表、可视化图表、完整实验报告，识别最优剪枝方案</li>
+    </ul>
+</div>
+
+<div class="section">
+    <h2>二、主要成果</h2>
+    
+    <p style="font-size:14px;margin-bottom:8px;"><strong>核心结论：结构剪枝效果最佳，3个候选全部合格，且性能反而提升</strong></p>
+
+    <table>
+        <tr>
+            <th>剪枝方法</th>
+            <th>最优候选</th>
+            <th>PR-AUC变化</th>
+            <th>体积减少</th>
+            <th>推理耗时</th>
+            <th>加速比</th>
+            <th>状态</th>
+        </tr>
+        <tr>
+            <td>基线</td>
+            <td>baseline_full</td>
+            <td>-</td>
+            <td>-</td>
+            <td>5.05ms</td>
+            <td>1.00x</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>树数量剪枝</td>
+            <td>tree_90pct</td>
+            <td class="bad">-0.90%</td>
+            <td>10.0%</td>
+            <td>1.72ms</td>
+            <td class="good">2.94x</td>
+            <td><span class="tag tag-doing">接近合格</span></td>
+        </tr>
+        <tr class="highlight">
+            <td>结构剪枝</td>
+            <td>struct_d5_g0.1</td>
+            <td class="good">+3.93%</td>
+            <td class="good">49.4%</td>
+            <td>3.20ms</td>
+            <td class="good">1.58x</td>
+            <td><span class="tag tag-done">✅ 合格</span></td>
+        </tr>
+        <tr>
+            <td>特征剪枝</td>
+            <td>feature_top100</td>
+            <td class="bad">-0.13%</td>
+            <td class="bad">-57.4%</td>
+            <td>5.22ms</td>
+            <td class="bad">0.97x</td>
+            <td><span class="tag tag-todo">不合格</span></td>
+        </tr>
+    </table>
+
+    <div class="formula">
+        <strong>速度指标定义：</strong>加速比 = 基线推理耗时 / 实验组推理耗时；速度提升% = (加速比 - 1) × 100%
+    </div>
+
+    <div class="test-cond">
+        <strong>推理性能测试条件：</strong>
+        批量推理（非单样本）| Batch Size = 40,000（验证集全量一次性）| 硬件：CPU（hist模式，未使用GPU）| 预热：无（首次推理计时）| 重复次数：1次（未取多次平均）
+    </div>
+
+    <ul>
+        <li><strong>最优方案</strong>：struct_d5_g0.1_mcw3（max_depth=5, gamma=0.1, min_child_weight=3, reg_lambda=3）</li>
+        <li><strong>关键发现</strong>：原模型（max_depth=6）存在过拟合，适当增加正则化可同时实现压缩和性能提升</li>
+        <li><strong>产出物</strong>：实验脚本（6个）、对比表CSV、特征重要性、完整实验报告（HTML版）</li>
+    </ul>
+</div>
+
+<div class="two-col">
+    <div>
+        <h2>三、遇到的问题</h2>
+        <ul>
+            <li>正式模型文件加载失败（xgboost版本不兼容，input stream corrupted），改用现有数据重新训练基线</li>
+            <li>无现成训练/验证集分割，从原始特征+标签重新构建</li>
+            <li>配置的120个特征中有12个在数据中缺失，使用前120个可用特征替代</li>
+            <li>Python 3.13较新，部分可视化库（matplotlib、python-docx）暂无对应版本</li>
+        </ul>
+    </div>
+    <div>
+        <h2>四、下周计划</h2>
+        <ul>
+            <li>在独立测试集上验证最优剪枝方案的泛化性能</li>
+            <li>尝试组合剪枝（结构+特征），进一步探索压缩极限</li>
+            <li>补充更严谨的推理性能测试（预热、多次平均、不同batch size）</li>
+            <li>生成剪枝版本的模型配置和推理代码，准备上线验证</li>
+            <li>整理实验结果，撰写阶段性总结文档</li>
+        </ul>
+    </div>
+</div>
+
+<div class="footer">
+    第 1 页 / 共 1 页 | 生成时间：2026-08-19
+</div>
+
+</body>
+</html>

@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>XGBoost模型剪枝实验报告（修正版）</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", "SimHei", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+            padding: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 5px;
+            color: #1a1a2e;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #2C3E50;
+        }
+        h2 {
+            font-size: 18px;
+            color: #2C3E50;
+            margin: 25px 0 12px 0;
+            padding-left: 10px;
+            border-left: 4px solid #27AE60;
+        }
+        h3 {
+            font-size: 15px;
+            color: #333;
+            margin: 15px 0 8px 0;
+        }
+        p { margin-bottom: 10px; font-size: 14px; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-size: 12px;
+        }
+        th, td {
+            padding: 6px 8px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        th {
+            background: #f5f7fa;
+            font-weight: 600;
+            color: #444;
+            white-space: nowrap;
+        }
+        .pos { color: #27AE60; font-weight: 600; }
+        .neg { color: #E74C3C; font-weight: 600; }
+        .highlight { background: #e8f5e9; }
+        .info-box {
+            background: #f8f9fa;
+            border-left: 4px solid #3498DB;
+            padding: 12px 15px;
+            margin: 12px 0;
+            font-size: 13px;
+        }
+        .success-box {
+            background: #e8f5e9;
+            border-left: 4px solid #27AE60;
+            padding: 12px 15px;
+            margin: 12px 0;
+            font-size: 13px;
+        }
+        .warning-box {
+            background: #fff3e0;
+            border-left: 4px solid #FF9800;
+            padding: 12px 15px;
+            margin: 12px 0;
+            font-size: 13px;
+        }
+        ul { margin-left: 25px; margin-bottom: 10px; }
+        li { margin-bottom: 5px; font-size: 14px; }
+        .metrics-row {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .metric-card {
+            flex: 1;
+            background: #f5f7fa;
+            padding: 12px;
+            text-align: center;
+            border-radius: 6px;
+        }
+        .metric-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2C3E50;
+        }
+        .metric-label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 4px;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+        }
+        .note {
+            font-size: 12px;
+            color: #888;
+            margin-top: 5px;
+        }
+        @media print {
+            body { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<h1>XGBoost 模型剪枝实验报告</h1>
+<div class="subtitle">用户行为分析项目 · 模型轻量化研究 | 2026-08-12 | 修正版</div>
+
+<h2>一、实验概述</h2>
+<p>本实验对 XGBoost 推荐模型进行三类剪枝实验，目标是在保证预测性能的前提下，减少模型体积、提升推理速度。</p>
+
+<div class="info-box">
+    <strong>剪枝合格标准（三项同时满足）：</strong>
+    <ul>
+        <li>验证集 PR-AUC 相对下降 ≤ 1%</li>
+        <li>模型体积减少 ≥ 20%</li>
+        <li>推理速度提升 ≥ 15%</li>
+    </ul>
+</div>
+
+<h2>二、实验设置与控制变量</h2>
+
+<h3>2.1 数据设置</h3>
+<table>
+    <tr><th>配置项</th><th>值</th><th>说明</th></tr>
+    <tr><td>数据来源</td><td>final_user_item_feature_wide_v1.parquet + candidate_purchase_labels_7d_v1.parquet</td><td>特征+标签</td></tr>
+    <tr><td>总采样数量</td><td>200,000 行</td><td>从357万行中随机采样</td></tr>
+    <tr><td>特征数量</td><td>120 个</td><td>取前120个数值特征</td></tr>
+    <tr><td>训练/验证比例</td><td>80% / 20%</td><td>分层抽样（按标签）</td></tr>
+    <tr><td>训练集大小</td><td>160,000 行</td><td>正例 431 个</td></tr>
+    <tr><td>验证集大小</td><td>40,000 行</td><td>正例 108 个</td></tr>
+    <tr><td>随机种子</td><td>42</td><td>保证可复现</td></tr>
+</table>
+
+<h3>2.2 训练控制变量（所有实验组统一）</h3>
+<table>
+    <tr><th>参数</th><th>值</th><th>说明</th></tr>
+    <tr><td>学习率 (learning_rate)</td><td>0.1</td><td>所有实验组保持一致</td></tr>
+    <tr><td>最大训练轮数 (n_estimators)</td><td>300</td><td>所有实验组保持一致</td></tr>
+    <tr><td>早停轮数 (early_stopping_rounds)</td><td>30</td><td>验证集aucpr连续30轮不提升则停止</td></tr>
+    <tr><td>早停评估指标 (eval_metric)</td><td>aucpr</td><td>PR-AUC，所有实验组一致</td></tr>
+    <tr><td>目标函数 (objective)</td><td>binary:logistic</td><td>二分类逻辑回归</td></tr>
+    <tr><td>树方法 (tree_method)</td><td>hist</td><td>直方图快速训练</td></tr>
+    <tr><td>并行线程 (n_jobs)</td><td>-1</td><td>使用全部CPU核心</td></tr>
+    <tr><td>随机种子 (random_state)</td><td>42</td><td>所有实验组保持一致</td></tr>
+</table>
+
+<div class="info-box">
+    <strong>变量控制说明：</strong>
+    <ul>
+        <li><strong>树数量剪枝</strong>：使用同一基线模型，仅通过 iteration_range 控制使用的树数量，无需重新训练</li>
+        <li><strong>结构剪枝</strong>：仅修改 max_depth、gamma、min_child_weight、reg_alpha、reg_lambda 这5个结构参数，其余参数与基线完全一致</li>
+        <li><strong>特征剪枝</strong>：仅修改输入特征数量（基于训练集特征重要性筛选），其余参数与基线完全一致</li>
+    </ul>
+</div>
+
+<h3>2.3 推理性能测试条件</h3>
+<table>
+    <tr><th>配置项</th><th>值</th><th>说明</th></tr>
+    <tr><td>测试数据</td><td>验证集 40,000 行</td><td>批量推理</td></tr>
+    <tr><td>Batch Size</td><td>40,000（全量一次性）</td><td>非单样本推理</td></tr>
+    <tr><td>硬件环境</td><td>CPU（hist模式）</td><td>未使用GPU</td></tr>
+    <tr><td>预热 (Warm-up)</td><td>无</td><td>首次推理计时</td></tr>
+    <tr><td>重复次数</td><td>1次</td><td>未取多次平均</td></tr>
+    <tr><td>计时方式</td><td>predict_proba 整体耗时</td><td>包含数据预处理时间</td></tr>
+</table>
+
+<div class="warning-box">
+    <strong>注意：</strong>
+    <ul>
+        <li>推理时间为验证集全量批量推理（40,000行）的耗时，非单样本推理延迟</li>
+        <li>未进行预热和多次重复取平均，结果可能存在波动，仅供相对比较参考</li>
+        <li>实际线上推理性能需根据线上 batch size、硬件环境、是否预热等条件重新测试</li>
+    </ul>
+</div>
+
+<h2>三、基线模型（剪枝前）</h2>
+
+<div class="metrics-row">
+    <div class="metric-card">
+        <div class="metric-value">50</div>
+        <div class="metric-label">树数量</div>
+    </div>
+    <div class="metric-card">
+        <div class="metric-value">1,962</div>
+        <div class="metric-label">总节点数</div>
+    </div>
+    <div class="metric-card">
+        <div class="metric-value">0.19MB</div>
+        <div class="metric-label">模型大小</div>
+    </div>
+    <div class="metric-card">
+        <div class="metric-value">0.6227</div>
+        <div class="metric-label">PR-AUC</div>
+    </div>
+    <div class="metric-card">
+        <div class="metric-value">0.9928</div>
+        <div class="metric-label">ROC-AUC</div>
+    </div>
+    <div class="metric-card">
+        <div class="metric-value">5.1ms</div>
+        <div class="metric-label">推理时间</div>
+    </div>
+</div>
+
+<h3>基线详细指标</h3>
+<table>
+    <tr><th>指标</th><th>值</th><th>指标</th><th>值</th></tr>
+    <tr><td>PR-AUC</td><td>0.622708</td><td>ROC-AUC</td><td>0.992815</td></tr>
+    <tr><td>Best F1</td><td>0.6238</td><td>Best Threshold</td><td>0.2900</td></tr>
+    <tr><td>Recall@Best</td><td>0.5833</td><td>Precision@Best</td><td>0.6699</td></tr>
+    <tr><td>训练时间</td><td>1.43s</td><td>推理时间</td><td>5.05ms</td></tr>
+</table>
+
+<h2>四、三类剪枝结果对比</h2>
+
+<h3>4.1 完整对比表</h3>
+<table>
+    <tr>
+        <th>剪枝方法</th>
+        <th>候选名称</th>
+        <th>特征数</th>
+        <th>树数</th>
+        <th>PR-AUC</th>
+        <th>PR-AUC变化</th>
+        <th>ROC-AUC</th>
+        <th>ROC-AUC变化</th>
+        <th>F1</th>
+        <th>F1变化</th>
+        <th>Recall</th>
+        <th>Recall变化</th>
+        <th>体积减少</th>
+        <th>速度提升</th>
+        <th>合格</th>
+    </tr>
+    <tr>
+        <td>基线</td>
+        <td>baseline_full</td>
+        <td>120</td>
+        <td>50</td>
+        <td>0.6227</td>
+        <td>-</td>
+        <td>0.9928</td>
+        <td>-</td>
+        <td>0.6238</td>
+        <td>-</td>
+        <td>0.5833</td>
+        <td>-</td>
+        <td>-</td>
+        <td>-</td>
+        <td>-</td>
+    </tr>
+    <!-- 树数量剪枝 -->
+    <tr>
+        <td rowspan="3">树数量剪枝</td>
+        <td>tree_90pct</td>
+        <td>120</td>
+        <td>45</td>
+        <td>0.6171</td>
+        <td class="neg">-0.90%</td>
+        <td>0.9920</td>
+        <td class="neg">-0.08%</td>
+        <td>0.6305</td>
+        <td class="pos">+1.09%</td>
+        <td>0.5926</td>
+        <td class="pos">+1.59%</td>
+        <td class="pos">10.0%</td>
+        <td class="pos">194%</td>
+        <td class="neg">❌</td>
+    </tr>
+    <tr>
+        <td>tree_75pct</td>
+        <td>120</td>
+        <td>37</td>
+        <td>0.6098</td>
+        <td class="neg">-2.07%</td>
+        <td>0.9909</td>
+        <td class="neg">-0.19%</td>
+        <td>0.6277</td>
+        <td class="pos">+0.62%</td>
+        <td>0.5463</td>
+        <td class="neg">-6.34%</td>
+        <td class="pos">26.0%</td>
+        <td class="pos">184%</td>
+        <td class="neg">❌</td>
+    </tr>
+    <tr>
+        <td>tree_50pct</td>
+        <td>120</td>
+        <td>25</td>
+        <td>0.6031</td>
+        <td class="neg">-3.15%</td>
+        <td>0.9928</td>
+        <td class="pos">+0.00%</td>
+        <td>0.6378</td>
+        <td class="pos">+2.25%</td>
+        <td>0.5463</td>
+        <td class="neg">-6.34%</td>
+        <td class="pos">50.0%</td>
+        <td class="pos">189%</td>
+        <td class="neg">❌</td>
+    </tr>
+    <!-- 结构剪枝 -->
+    <tr class="highlight">
+        <td rowspan="3">结构剪枝</td>
+        <td>struct_d5_g0.1</td>
+        <td>120</td>
+        <td>26</td>
+        <td>0.6472</td>
+        <td class="pos">+3.93%</td>
+        <td>0.9829</td>
+        <td class="neg">-1.00%</td>
+        <td>0.6316</td>
+        <td class="pos">+1.25%</td>
+        <td>0.6111</td>
+        <td class="pos">+4.76%</td>
+        <td class="pos">49.4%</td>
+        <td class="pos">58%</td>
+        <td class="pos">✅</td>
+    </tr>
+    <tr class="highlight">
+        <td>struct_d4_g0.5</td>
+        <td>120</td>
+        <td>57</td>
+        <td>0.6350</td>
+        <td class="pos">+1.98%</td>
+        <td>0.9923</td>
+        <td class="neg">-0.05%</td>
+        <td>0.6178</td>
+        <td class="neg">-0.96%</td>
+        <td>0.5463</td>
+        <td class="neg">-6.34%</td>
+        <td class="pos">39.3%</td>
+        <td class="pos">72%</td>
+        <td class="pos">✅</td>
+    </tr>
+    <tr class="highlight">
+        <td>struct_d3_g1</td>
+        <td>120</td>
+        <td>93</td>
+        <td>0.6383</td>
+        <td class="pos">+2.50%</td>
+        <td>0.9931</td>
+        <td class="pos">+0.03%</td>
+        <td>0.6400</td>
+        <td class="pos">+2.60%</td>
+        <td>0.5926</td>
+        <td class="pos">+1.59%</td>
+        <td class="pos">31.7%</td>
+        <td class="pos">59%</td>
+        <td class="pos">✅</td>
+    </tr>
+    <!-- 特征剪枝 -->
+    <tr>
+        <td rowspan="3">特征剪枝</td>
+        <td>feature_top100</td>
+        <td>100</td>
+        <td>95</td>
+        <td>0.6219</td>
+        <td class="neg">-0.13%</td>
+        <td>0.9926</td>
+        <td class="neg">-0.02%</td>
+        <td>0.6176</td>
+        <td class="neg">-0.99%</td>
+        <td>0.5833</td>
+        <td class="pos">+0.00%</td>
+        <td class="neg">-57.4%</td>
+        <td class="neg">-3%</td>
+        <td class="neg">❌</td>
+    </tr>
+    <tr>
+        <td>feature_top80</td>
+        <td>80</td>
+        <td>55</td>
+        <td>0.6172</td>
+        <td class="neg">-0.88%</td>
+        <td>0.9938</td>
+        <td class="pos">+0.10%</td>
+        <td>0.6425</td>
+        <td class="pos">+3.00%</td>
+        <td>0.5741</td>
+        <td class="neg">-1.59%</td>
+        <td class="neg">-7.3%</td>
+        <td class="pos">37%</td>
+        <td class="neg">❌</td>
+    </tr>
+    <tr>
+        <td>feature_top30</td>
+        <td>30</td>
+        <td>54</td>
+        <td>0.6208</td>
+        <td class="neg">-0.31%</td>
+        <td>0.9929</td>
+        <td class="pos">+0.01%</td>
+        <td>0.6076</td>
+        <td class="neg">-2.59%</td>
+        <td>0.6667</td>
+        <td class="pos">+14.29%</td>
+        <td class="neg">-6.2%</td>
+        <td class="pos">47%</td>
+        <td class="neg">❌</td>
+    </tr>
+</table>
+
+<p class="note">注：变化率 = (剪枝后 - 基线) / 基线 × 100%。正值=提升/增加，负值=下降/减少。绿色=该指标方向向好，红色=向差。体积减少和速度提升为正值表示向好。</p>
+
+<div class="success-box">
+    <strong>结论：</strong>
+    <ul>
+        <li><strong>结构剪枝效果最好</strong>：3个候选全部满足合格标准，且PR-AUC反而提升了2%-4%，说明基线模型（max_depth=6）存在过拟合</li>
+        <li><strong>树数量剪枝</strong>：90%树时PR-AUC仅降0.9%（接近合格），但体积只减10%，不满足20%标准</li>
+        <li><strong>特征剪枝效果不佳</strong>：减少特征后模型需要更多树补偿信息损失，导致体积反而增大</li>
+    </ul>
+</div>
+
+<h2>五、最优方案推荐</h2>
+
+<p><strong>推荐方案：struct_d5_g0.1_mcw3（结构剪枝）</strong></p>
+
+<table>
+    <tr><th>指标</th><th>剪枝前（基线）</th><th>剪枝后</th><th>变化</th><th>方向</th></tr>
+    <tr><td>max_depth</td><td>6</td><td>5</td><td>-1</td><td>结构更简单</td></tr>
+    <tr><td>gamma</td><td>0</td><td>0.1</td><td>+0.1</td><td>正则化增强</td></tr>
+    <tr><td>min_child_weight</td><td>1</td><td>3</td><td>+2</td><td>正则化增强</td></tr>
+    <tr><td>reg_lambda</td><td>1</td><td>3</td><td>+2</td><td>正则化增强</td></tr>
+    <tr><td>树数量</td><td>50</td><td>26</td><td class="pos">-48%</td><td class="pos">减少</td></tr>
+    <tr><td>总节点数</td><td>1,962</td><td>759</td><td class="pos">-61%</td><td class="pos">减少</td></tr>
+    <tr><td>模型大小</td><td>0.190 MB</td><td>0.096 MB</td><td class="pos">-49.4%</td><td class="pos">减少</td></tr>
+    <tr><td>PR-AUC</td><td>0.6227</td><td>0.6472</td><td class="pos">+3.93%</td><td class="pos">提升</td></tr>
+    <tr><td>ROC-AUC</td><td>0.9928</td><td>0.9829</td><td class="neg">-1.00%</td><td class="neg">略降</td></tr>
+    <tr><td>F1</td><td>0.6238</td><td>0.6316</td><td class="pos">+1.25%</td><td class="pos">提升</td></tr>
+    <tr><td>Recall@Best</td><td>0.5833</td><td>0.6111</td><td class="pos">+4.76%</td><td class="pos">提升</td></tr>
+    <tr><td>推理时间（4万行）</td><td>5.05ms</td><td>3.20ms</td><td class="pos">+58% 加速</td><td class="pos">更快</td></tr>
+</table>
+
+<h2>六、关键发现</h2>
+<ul>
+    <li><strong>结构剪枝效果最佳</strong>：不仅压缩了模型体积（-49%），还提升了PR-AUC（+3.9%）和Recall（+4.8%），说明原模型存在过拟合，适当正则化可以同时实现压缩和性能提升</li>
+    <li><strong>树数量剪枝空间有限</strong>：基线模型已通过early stopping精简到50棵树，进一步压缩体积的收益有限，且PR-AUC下降较快</li>
+    <li><strong>特征剪枝效果不佳</strong>：减少特征后模型需要更多的树来补偿信息损失，导致模型体积反而增大（Top50特征时体积增加53%）</li>
+    <li><strong>正则化是关键</strong>：增加gamma、min_child_weight、reg_lambda等正则化参数，可以有效控制模型复杂度并提升泛化能力</li>
+    <li><strong>多指标综合评估</strong>：PR-AUC提升的同时，ROC-AUC可能略有下降（如struct_d5_g0.1），需根据业务场景权衡</li>
+</ul>
+
+<h2>七、后续建议</h2>
+<ul>
+    <li><strong>测试集验证</strong>：在独立测试集上验证最优剪枝方案的泛化性能，确认验证集上的提升不是过拟合</li>
+    <li><strong>组合剪枝</strong>：尝试结构剪枝 + 少量特征剪枝的组合方案，进一步探索压缩极限</li>
+    <li><strong>更激进参数</strong>：探索max_depth=4 + 更强正则化的结构参数，寻找性能和体积的最佳平衡点</li>
+    <li><strong>严格性能测试</strong>：补充单样本推理延迟、不同batch size下的吞吐量、预热后多次重复取平均等更严谨的性能测试</li>
+    <li><strong>A/B测试</strong>：线上部署前进行A/B测试，验证剪枝模型的实际业务效果（点击率、转化率等）</li>
+</ul>
+
+<h2>八、实验局限性说明</h2>
+<ul>
+    <li>数据为采样子集（20万行），全量数据上的效果可能略有差异</li>
+    <li>特征为前120个数值特征，与正式模型的120个特征不完全一致（有12个特征缺失）</li>
+    <li>推理性能测试条件较简单（无预热、单次测量、批量4万行），仅供相对比较</li>
+    <li>结构剪枝仅测试了3组代表性参数，未进行完整的网格搜索</li>
+    <li>所有实验仅在验证集上进行，未使用测试集调参，避免信息泄漏</li>
+</ul>
+
+<div class="footer">
+    本报告由 XGBoost 剪枝实验自动生成 | 生成时间：2026-08-12 | 修正版
+</div>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+{
+  "experiment_info": {
+    "date": "2026-08-11 13:39:27",
+    "sample_size": 200000,
+    "feature_count": 120,
+    "random_seed": 42,
+    "val_ratio": 0.2,
+    "data_source": "final_user_item_feature_wide_v1.parquet + candidate_purchase_labels_7d_v1.parquet"
+  },
+  "baseline_params": {
+    "n_estimators": 300,
+    "max_depth": 6,
+    "learning_rate": 0.1,
+    "gamma": 0,
+    "min_child_weight": 1,
+    "reg_alpha": 0,
+    "reg_lambda": 1,
+    "objective": "binary:logistic",
+    "eval_metric": "aucpr",
+    "early_stopping_rounds": 30,
+    "random_state": 42,
+    "tree_method": "hist",
+    "n_jobs": -1
+  },
+  "baseline_metrics": {
+    "model_name": "baseline_full",
+    "pr_auc": 0.6227080671043966,
+    "roc_auc": 0.9928150914877577,
+    "best_f1": 0.6237623762376238,
+    "best_threshold": 0.29,
+    "recall_at_best": 0.5833333333333334,
+    "precision_at_best": 0.6702127659574468,
+    "inference_time": 0.005051900050602853,
+    "tree_count": 50,
+    "total_nodes": 1962,
+    "leaf_nodes": 2042,
+    "model_size_bytes": 199680,
+    "model_size_mb": 0.1904296875,
+    "train_time": 1.4284722000011243
+  },
+  "acceptance_criteria": {
+    "max_pr_auc_drop_pct": 1.0,
+    "min_size_reduction_pct": 20.0,
+    "min_speedup_pct": 15.0
+  },
+  "structure_pruning_configs": [
+    {
+      "name": "struct_d4_g0.5_mcw5",
+      "max_depth": 4,
+      "gamma": 0.5,
+      "min_child_weight": 5,
+      "reg_alpha": 0.1,
+      "reg_lambda": 5
+    },
+    {
+      "name": "struct_d3_g1_mcw10",
+      "max_depth": 3,
+      "gamma": 1,
+      "min_child_weight": 10,
+      "reg_alpha": 1,
+      "reg_lambda": 10
+    },
+    {
+      "name": "struct_d5_g0.1_mcw3",
+      "max_depth": 5,
+      "gamma": 0.1,
+      "min_child_weight": 3,
+      "reg_alpha": 0,
+      "reg_lambda": 3
+    }
+  ],
+  "tree_ratios": [
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    1.0
+  ],
+  "feature_counts_tested": [
+    30,
+    50,
+    80,
+    100,
+    120
+  ],
+  "summary": {
+    "total_candidates": 13,
+    "accepted_candidates": 3,
+    "best_pr_auc_candidate": "struct_d5_g0.1_mcw3",
+    "smallest_model": "tree_25pct",
+    "fastest_model": "tree_25pct"
+  }
+}
